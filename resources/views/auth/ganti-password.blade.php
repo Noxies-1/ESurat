@@ -8,8 +8,4 @@
     <label>Ulangi password baru <input type="password" name="password_confirmation" required></label>
     <button>Simpan password</button>
 </form>
-<form method="post" action="{{ route('logout') }}">
-    @csrf
-    <button>Keluar</button>
-</form>
 @endsection
