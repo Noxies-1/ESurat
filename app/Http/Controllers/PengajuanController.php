@@ -53,14 +53,27 @@ class PengajuanController extends Controller
         return redirect()->route('surat.index')->with('pesan', 'Pengajuan terkirim.');
     }
 
-    public function antrean()
+    public function antrean(Request $request)
     {
-        $data = PengajuanSurat::antrean(auth()->user())->with('penduduk', 'jenis', 'lampiran')->oldest()->get();
+        $user = $request->user();
+        $bisaProses = PengajuanSurat::antrean($user)->pluck('id')->all();
+        $cari = $request->query('cari');
+        $status = $request->query('status');
 
-        $selesai = auth()->user()->role === 'rt_rw' ? collect()
-            : PengajuanSurat::with('penduduk', 'jenis')->whereNotNull('nomor_surat')->latest()->limit(20)->get();
+        $data = PengajuanSurat::with('penduduk', 'jenis', 'lampiran', 'riwayat')
+            ->when($user->role === 'rt_rw', fn ($q) => $q
+                ->whereHas('jenis', fn ($j) => $j->where('butuh_rt_rw', true))
+                ->whereHas('penduduk', fn ($w) => $w
+                    ->whereRaw('CAST(rt AS UNSIGNED) = ?', [(int) $user->penduduk?->rt])
+                    ->whereRaw('CAST(rw AS UNSIGNED) = ?', [(int) $user->penduduk?->rw])))
+            ->when($status === 'proses', fn ($q) => $q->whereNotIn('status', ['selesai', 'ditolak']))
+            ->when(in_array($status, ['selesai', 'ditolak']), fn ($q) => $q->where('status', $status))
+            ->when($cari, fn ($q) => $q->where(fn ($w) => $w
+                ->where('nomor_surat', 'like', "%$cari%")
+                ->orWhereHas('penduduk', fn ($x) => $x->where('nama', 'like', "%$cari%"))))
+            ->latest()->simplePaginate(10)->withQueryString();
 
-        return view('surat.antrean', compact('data', 'selesai'));
+        return view('surat.antrean', compact('data', 'bisaProses', 'cari', 'status'));
     }
 
     public function proses(Request $request, int $id)

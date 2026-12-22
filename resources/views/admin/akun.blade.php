@@ -1,9 +1,11 @@
 @extends('layout')
-@section('lebar', '60rem')
-@section('isi')
-<h2>Buat akun</h2>
+@section('lebar', '64rem')
+@section('polos')
+<div class="kartu">
+<h3>Buat akun warga atau RT/RW</h3>
 <form method="post" action="{{ route('akun.store') }}">
     @csrf
+    <div class="dua">
     <label>Role
         <select name="role">
             @foreach (['warga', 'rt_rw'] as $r)
@@ -13,14 +15,16 @@
     </label>
     <label>NIK <input name="nik" value="{{ old('nik') }}"></label>
     <label>Username (kosongkan untuk warga) <input name="username" value="{{ old('username') }}"></label>
+    </div>
     <button>Buat akun</button>
 </form>
-<h2>Daftar akun</h2>
-<div class="tabel">
+</div>
+<div class="panel tabel">
+<h3>Daftar akun</h3>
 <table>
     <tr><th>Nama</th><th>Username</th><th>Role</th><th>Status</th><th>Aksi</th></tr>
     @foreach ($data as $u)
-        <tr><td>{{ $u->name }}</td><td>{{ $u->username }}</td><td>{{ $u->role }}</td><td>{{ $u->aktif ? 'Aktif' : 'Nonaktif' }}</td>
+        <tr><td><span class="avatar">{{ mb_substr($u->name, 0, 1) }}</span>{{ $u->name }}</td><td>{{ $u->username }}</td><td>{{ $u->role }}</td><td><span @class(['badge', 'ok' => $u->aktif, 'no' => ! $u->aktif])>{{ $u->aktif ? 'Aktif' : 'Nonaktif' }}</span></td>
             <td>
                 @unless ($u->is(auth()->user()))
                     <form method="post" action="{{ route('akun.reset', $u) }}">@csrf <button>Reset password</button></form>

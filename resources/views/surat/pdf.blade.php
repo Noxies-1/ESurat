@@ -3,9 +3,15 @@
     .tengah { text-align: center; }
     td { vertical-align: top; padding-right: 8px; }
 </style>
-<div class="tengah" style="border-bottom: 3px double #000">
-    <strong>PEMERINTAH DESA SUKAMULYA</strong><br>
-    Kecamatan ........, Kabupaten ........
+@php $logo = public_path(config('desa.logo')); @endphp
+<div class="tengah" style="border-bottom: 3px double #000; padding-bottom: 6px; position: relative">
+    @if (is_file($logo))
+        <img src="data:image/png;base64,{{ base64_encode(file_get_contents($logo)) }}" style="position: absolute; left: 0; top: 0; width: 70px">
+    @endif
+    <strong>PEMERINTAH KABUPATEN CIANJUR</strong><br>
+    <strong>KECAMATAN WARUNGKONDANG</strong><br>
+    <strong style="font-size: 16pt">DESA SUKAMULYA</strong>
+    @if (config('desa.alamat')) <br><small>{{ config('desa.alamat') }}</small> @endif
 </div>
 <p class="tengah"><strong><u>{{ strtoupper($p->jenis->nama) }}</u></strong><br>Nomor: {{ $p->nomor_surat }}</p>
 <p>Yang bertanda tangan di bawah ini Kepala Desa Sukamulya menerangkan bahwa:</p>
@@ -25,7 +31,7 @@
 <table style="width: 100%; margin-top: 30px">
     <tr>
         <td style="width: 55%"><img src="{{ $qr }}" width="100"><br><small>Pindai untuk cek keaslian</small></td>
-        <td class="tengah">Sukamulya, {{ $p->tanggal_surat->format('d-m-Y') }}<br>Kepala Desa<br><br><br><br>(........................)</td>
+        <td class="tengah">Sukamulya, {{ $p->tanggal_surat->format('d-m-Y') }}<br>Kepala Desa<br><br><br><br><strong>{{ config('desa.kepala_desa') ?: '(........................)' }}</strong></td>
     </tr>
 </table>
 <p class="tengah" style="color: #999">CONTOH, format sementara</p>

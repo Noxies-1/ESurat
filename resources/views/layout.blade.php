@@ -4,78 +4,95 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>E-Surat Desa Sukamulya</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600&family=Source+Serif+4:wght@700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
     <style>
-        :root { --hijau: #175c3a; --tua: #0f3d27; --emas: #d9a520; --latar: #f1f5f2; --garis: #d3ded7; --teks: #1b2a21; }
+        :root { --hijau: #047857; --garis: #e5e7eb; --teks: #1f2937; --abu: #6b7280; }
         * { box-sizing: border-box; }
-        body { margin: 0; font: 16px/1.6 'Public Sans', system-ui, sans-serif; background: var(--latar); color: var(--teks); }
-        header { background: var(--tua); border-bottom: 4px solid var(--emas); color: #fff; }
-        .atas { max-width: 64rem; margin: auto; padding: .8rem 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; }
-        .merek { font: 700 1.4rem 'Source Serif 4', Georgia, serif; margin-right: auto; }
-        .merek small { display: block; font: 400 .8rem 'Public Sans', sans-serif; opacity: .8; }
-        nav { display: flex; flex-wrap: wrap; gap: .3rem; }
-        nav a { color: #fff; text-decoration: none; padding: .4rem .8rem; border-radius: 6px; }
-        nav a:hover, nav a.aktif { background: rgba(255,255,255,.16); }
-        header form button { background: transparent; border: 1px solid #fff; margin: 0; width: auto; padding: .35rem .9rem; }
-        main { max-width: @yield('lebar', '26rem'); margin: 2rem auto; padding: 1.8rem; background: #fff; border: 1px solid var(--garis); border-radius: 12px; }
-        h2, h3 { font-family: 'Source Serif 4', Georgia, serif; line-height: 1.3; margin: 0 0 1rem; }
-        h2:not(:first-child) { margin-top: 2rem; }
-        h3 { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--garis); }
+        body { margin: 0; min-height: 100vh; font: 15px/1.6 Figtree, system-ui, sans-serif; color: var(--teks); background: linear-gradient(135deg, #ecfdf5, #fff 45%, #eff6ff); }
+        .lebar { max-width: 64rem; margin: auto; padding: 0 1rem; }
+        header, .judul { background: #fff; border-bottom: 1px solid var(--garis); }
+        header .lebar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; min-height: 3.8rem; }
+        header img { height: 36px; }
+        nav { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-right: auto; }
+        nav a { color: var(--abu); text-decoration: none; padding: 1rem 0; font-weight: 500; border-bottom: 2px solid transparent; }
+        nav a.aktif { color: var(--teks); border-color: var(--hijau); }
+        header form { margin-left: auto; }
+        header form button { width: auto; margin: 0; padding: .35rem .9rem; background: #fff; color: var(--teks); border: 1px solid var(--garis); }
+        .judul { padding: .9rem 0; font-size: 1.15rem; font-weight: 600; }
+        main { max-width: @yield('lebar', '28rem'); margin: 2rem auto; padding: 0 1rem; }
+        .panel, .isi, .kartu { background: #fff; border-radius: 14px; box-shadow: 0 2px 10px rgba(0,0,0,.07); padding: 1.5rem; }
+        .kartu { margin-bottom: 1rem; }
+        h2 { font-size: 1.25rem; margin: 0 0 1rem; } h2:not(:first-child) { margin-top: 2rem; } h3 { margin: 0 0 .5rem; font-size: 1.05rem; }
         a { color: var(--hijau); }
-        label { display: block; font-weight: 600; }
-        input, select, textarea { display: block; width: 100%; margin: .3rem 0 1rem; padding: .65rem .8rem; font: inherit; font-weight: 400; border: 1px solid #b7c6bc; border-radius: 8px; background: #fff; }
+        label { display: block; font-weight: 500; }
+        input, select, textarea { display: block; width: 100%; margin: .3rem 0 1rem; padding: .7rem .85rem; font: inherit; border: 1px solid #d1d5db; border-radius: 10px; background: #fff; }
         input[type=checkbox] { display: inline; width: auto; margin-right: .4rem; }
-        button { width: 100%; margin: .3rem 0 1rem; padding: .7rem 1rem; font: 600 1rem 'Public Sans', sans-serif; color: #fff; background: var(--hijau); border: 0; border-radius: 8px; cursor: pointer; }
-        button:hover { filter: brightness(1.15); }
-        button[value=ditolak] { background: #a12b1f; }
-        :focus-visible { outline: 3px solid var(--emas); outline-offset: 2px; }
-        ul { list-style: none; padding: 0; }
-        li a { display: block; padding: .8rem 1rem; margin-bottom: .5rem; border: 1px solid var(--garis); border-left: 5px solid var(--hijau); border-radius: 8px; text-decoration: none; font-weight: 600; }
-        li a:hover { background: var(--latar); }
+        button { width: 100%; margin: .3rem 0 1rem; padding: .75rem 1rem; font: 600 1rem Figtree, sans-serif; color: #fff; background: var(--hijau); border: 0; border-radius: 10px; cursor: pointer; }
+        button[value=ditolak] { background: #dc2626; }
+        :focus-visible { outline: 3px solid #34d399; outline-offset: 2px; }
+        ul { padding-left: 1.2rem; }
         .tabel { overflow-x: auto; }
         table { width: 100%; border-collapse: collapse; }
-        th, td { text-align: left; padding: .65rem; border-bottom: 1px solid var(--garis); }
-        th { background: var(--latar); }
-        td form { display: inline; }
-        td button { width: auto; margin: 0 .2rem 0 0; padding: .3rem .7rem; font-size: .85rem; }
-        .pesan, p.error { padding: .7rem 1rem; border-radius: 8px; }
-        .pesan { background: #e1f2e7; }
-        p.error { background: #fbeae8; }
-        .error { color: #a12b1f; }
-        @media (max-width: 40rem) { main { margin: 1rem .75rem; padding: 1.2rem; } }
+        th, td { text-align: left; padding: .7rem; border-bottom: 1px solid #f3f4f6; }
+        th { background: #f9fafb; color: var(--abu); font-weight: 500; }
+        td form { display: inline; } td button { width: auto; margin: 0 .2rem 0 0; padding: .3rem .7rem; font-size: .85rem; }
+        .pesan, p.error { padding: .7rem 1rem; border-radius: 10px; } .pesan { background: #d1fae5; } p.error { background: #fee2e2; } .error { color: #b91c1c; }
+        .tahap { display: flex; gap: 4px; padding: 0; margin: .6rem 0; list-style: none; }
+        .tahap li { flex: 1; text-align: center; font-size: .75rem; padding-top: .4rem; border-top: 5px solid var(--garis); color: var(--abu); }
+        .tahap li.lewat { border-color: var(--hijau); color: var(--teks); font-weight: 600; }
+        .alat { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+        .alat form { display: flex; gap: .5rem; } .alat input, .alat button { margin: 0; }
+        .tombol, summary { display: inline-block; padding: .6rem 1.1rem; border-radius: 10px; background: var(--hijau); color: #fff; font-weight: 600; text-decoration: none; cursor: pointer; }
+        .kecil { padding: .3rem .8rem; font-size: .85rem; background: #ecfdf5; color: var(--hijau); }
+        .badge { display: inline-block; padding: .15rem .7rem; border-radius: 99px; font-size: .8rem; font-weight: 600; background: #fef3c7; color: #b45309; }
+        .badge.ok { background: #d1fae5; color: #047857; } .badge.no { background: #fee2e2; color: #b91c1c; }
+        .avatar { display: inline-block; width: 2rem; height: 2rem; line-height: 2rem; margin-right: .5rem; text-align: center; border-radius: 50%; background: #dbeafe; color: #1d4ed8; font-weight: 700; }
+        .dua { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0 1rem; }
+        tbody tr:hover { background: #f9fafb; }
+        footer { margin-top: 3rem; background: #fff; border-top: 3px solid; border-image: linear-gradient(90deg, #059669, #0ea5e9, #fbbf24) 1; color: var(--abu); font-size: .9rem; }
+        footer .lebar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem; padding-top: 1.5rem; padding-bottom: 1.5rem; }
+        footer .lebar > div { max-width: 24rem; }
     </style>
 </head>
 <body>
-<header>
-    <div class="atas">
-        <div class="merek">E-Surat Sukamulya<small>Layanan surat desa</small></div>
-        @auth
-            @if (! auth()->user()->wajib_ganti_password)
-                <nav>
+@auth
+    <header>
+        <div class="lebar">
+            <img src="{{ asset(config('desa.logo')) }}" alt="Lambang Kabupaten Cianjur">
+            <nav>
+                @unless (auth()->user()->wajib_ganti_password)
                     @php
-                        $menu = ['dashboard' => 'Beranda'] + match (auth()->user()->role) {
-                            'admin' => ['penduduk.index' => 'Penduduk', 'akun.index' => 'Akun', 'jenis.index' => 'Jenis surat'],
-                            'warga' => ['surat.index' => 'Surat saya'],
-                            default => ['antrean' => 'Pengajuan masuk'],
+                        $menu = ['dashboard' => 'Dashboard'] + match (auth()->user()->role) {
+                            'admin' => ['penduduk.index' => 'Data Warga', 'akun.index' => 'Akun', 'jenis.index' => 'Jenis Surat'],
+                            'warga' => ['surat.index' => 'Surat Saya'],
+                            default => ['antrean' => 'Kelola Surat'],
                         };
                     @endphp
                     @foreach ($menu as $rute => $nama)
                         <a href="{{ route($rute) }}" @class(['aktif' => request()->routeIs($rute)])>{{ $nama }}</a>
                     @endforeach
-                </nav>
-            @endif
+                @endunless
+            </nav>
+            <span>{{ auth()->user()->name }}</span>
             <form method="post" action="{{ route('logout') }}">@csrf <button>Keluar</button></form>
-        @endauth
-    </div>
-</header>
+        </div>
+    </header>
+    @isset($menu)
+        <div class="judul"><div class="lebar">{{ $menu[request()->route()?->getName()] ?? 'Layanan Surat' }}</div></div>
+    @endisset
+@endauth
 <main>
-    @if (session('pesan'))
-        <p class="pesan">{{ session('pesan') }}</p>
-    @endif
-    @foreach ($errors->all() as $error)
-        <p class="error">{{ $error }}</p>
-    @endforeach
-    @yield('isi')
+    @if (session('pesan')) <p class="pesan">{{ session('pesan') }}</p> @endif
+    @foreach ($errors->all() as $error) <p class="error">{{ $error }}</p> @endforeach
+    @hasSection('polos') @yield('polos') @else <div class="isi">@yield('isi')</div> @endif
 </main>
+@auth
+    <footer>
+        <div class="lebar">
+            <div><strong>Pemerintah Desa Sukamulya</strong><br><em>“Sugih Mukti”, makmur dalam kesejahteraan dan budi pekerti</em></div>
+            <div><strong>Kantor Desa</strong><br>{{ config('desa.alamat') }}<br>{{ config('desa.telepon') }}<br>{{ config('desa.email') }}</div>
+        </div>
+    </footer>
+@endauth
 </body>
 </html>
