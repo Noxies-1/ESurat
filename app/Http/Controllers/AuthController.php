@@ -12,7 +12,10 @@ class AuthController extends Controller
     {
         $data = $request->validate(['username' => 'required|string', 'password' => 'required|string']);
 
-        if (! Auth::attempt($data + ['aktif' => true])) {
+        $username = \App\Models\User::whereHas('penduduk', fn ($q) => $q->where('nik', $data['username']))
+            ->value('username') ?? $data['username'];
+
+        if (! Auth::attempt(['username' => $username, 'password' => $data['password'], 'aktif' => true])) {
             return back()->withErrors(['username' => 'Username atau password salah, atau akun nonaktif.'])->onlyInput('username');
         }
 

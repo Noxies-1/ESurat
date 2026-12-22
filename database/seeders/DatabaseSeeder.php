@@ -22,10 +22,20 @@ class DatabaseSeeder extends Seeder
             JenisSurat::updateOrCreate(['kode' => $kode], ['nama' => $nama, 'butuh_rt_rw' => $kode === 'SP']);
         }
 
-        if (! User::where('username', 'admin')->exists()) {
+        $akun = [
+            'admin' => ['Administrator', 'admin'],
+            'operator' => ['Operator Desa', 'operator'],
+            'sekdes' => ['Sekretaris Desa', 'sekdes'],
+            'kades' => ['Kepala Desa', 'kades'],
+        ];
+
+        foreach ($akun as $username => [$nama, $role]) {
+            if (User::where('username', $username)->orWhere('role', $role)->exists()) {
+                continue;
+            }
             $password = Str::password(12, symbols: false);
-            User::create(['name' => 'Administrator', 'username' => 'admin', 'password' => $password, 'role' => 'admin']);
-            $this->command->warn("Login: admin / {$password} (catat, hanya tampil sekali)");
+            User::create(['name' => $nama, 'username' => $username, 'password' => $password, 'role' => $role]);
+            $this->command->warn("Login: {$username} / {$password} (catat, hanya tampil sekali)");
         }
     }
 }
