@@ -49,6 +49,8 @@
         .avatar { display: inline-block; width: 2rem; height: 2rem; line-height: 2rem; margin-right: .5rem; text-align: center; border-radius: 50%; background: #dbeafe; color: #1d4ed8; font-weight: 700; }
         .dua { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0 1rem; }
         tbody tr:hover { background: #f9fafb; }
+        .batal { padding: .7rem 1.6rem; border: 1px solid #d1d5db; border-radius: 10px; background: #fff; color: #374151; font-weight: 600; text-decoration: none; transition: .15s; }
+        .batal:hover { border-color: #dc2626; background: #fef2f2; color: #b91c1c; }
         footer { margin-top: 3rem; background: #fff; border-top: 3px solid; border-image: linear-gradient(90deg, #059669, #0ea5e9, #fbbf24) 1; color: var(--abu); font-size: .9rem; }
         footer .lebar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem; padding-top: 1.5rem; padding-bottom: 1.5rem; }
         footer .lebar > div { max-width: 24rem; }

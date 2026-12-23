@@ -51,15 +51,36 @@ class PendudukController extends Controller
             'rw' => 'required|digits_between:1,3',
             'agama' => 'nullable|string|max:50',
             'pekerjaan' => 'nullable|string|max:100',
-            'status_perkawinan' => 'nullable|string|max:50',
+            'status_perkawinan' => 'required|in:BELUM KAWIN,KAWIN,CERAI HIDUP,CERAI MATI',
         ]);
+        $salah = [];
+        if (! $request->boolean('sesuai_dokumen')) {
+            // NIK: 320302 + DDMMYY lahir (perempuan DD+40) + nomor urut
+            $t = \Illuminate\Support\Carbon::parse($data['tanggal_lahir']);
+            $lahir = sprintf('%02d', $t->day + ($data['jenis_kelamin'] === 'P' ? 40 : 0)).$t->format('my');
+            if (! preg_match('/^320302'.$lahir.'(?!0000)\d{4}$/', $data['nik'])) {
+                $salah['nik'] = "NIK harus diawali 320302{$lahir}, lalu nomor urut 0001-9999.";
+            }
+
+            // No KK: 320302 + DDMMYY penerbitan + nomor urut
+            $kk = $data['no_kk'];
+            $valid = preg_match('/^320302\d{6}(?!0000)\d{4}$/', $kk)
+                && checkdate((int) substr($kk, 8, 2), (int) substr($kk, 6, 2), 2000 + (int) substr($kk, 10, 2));
+            if (! $valid) {
+                $salah['no_kk'] = 'No KK harus 320302, tanggal terbit (DDMMYY) yang benar, lalu nomor urut 0001-9999.';
+            }
+        }
+        if ($salah) {
+            throw \Illuminate\Validation\ValidationException::withMessages($salah);
+        }
+
         $p->fill($data)->save();
 
         // Username warga mengikuti NIK
         \App\Models\User::where('penduduk_id', $p->id)->where('role', 'warga')
             ->update(['username' => $p->nik, 'name' => $p->nama]);
 
-        $this->catat("Menyimpan data penduduk #{$p->id}");
+        $this->catat("Menyimpan data penduduk #{$p->id}".($request->boolean('sesuai_dokumen') ? ' (di luar format)' : ''));
 
         return redirect()->route('penduduk.index')->with('pesan', 'Data penduduk disimpan.');
     }

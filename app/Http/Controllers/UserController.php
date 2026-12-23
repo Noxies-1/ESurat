@@ -12,7 +12,10 @@ class UserController extends Controller
 {
     public function index()
     {
-        return view('admin.akun', ['data' => User::orderBy('name')->simplePaginate(15)]);
+        return view('admin.akun', [
+            'data' => User::orderBy('name')->simplePaginate(15),
+            'warga' => Penduduk::whereNotIn('id', User::whereNotNull('penduduk_id')->pluck('penduduk_id'))->orderBy('nama')->get(),
+        ]);
     }
 
     public function store(Request $request)
@@ -45,7 +48,7 @@ class UserController extends Controller
         ]);
         $this->catat("Membuat akun #{$user->id}");
 
-        return back()->with('pesan', "Akun {$user->username} dibuat. Password awal: {$password} (hanya tampil sekali)");
+        return back()->with('pesan', "Akun {$user->username} dibuat.")->with('sandi', $password);
     }
 
     public function reset(User $user)
@@ -55,7 +58,7 @@ class UserController extends Controller
         $user->update(['password' => $password, 'wajib_ganti_password' => true]);
         $this->catat("Reset password akun #{$user->id}");
 
-        return back()->with('pesan', "Password baru {$user->username}: {$password} (hanya tampil sekali)");
+        return back()->with('pesan', "Password {$user->username} sudah direset.")->with('sandi', $password);
     }
 
     public function status(User $user)

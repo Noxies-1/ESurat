@@ -19,7 +19,7 @@
     @endforeach
     <div class="alat" style="justify-content:flex-start">
         <button style="width:auto;margin:0">Kirim Pengajuan</button>
-        <a href="{{ route('surat.index') }}">Batal</a>
+        <a href="{{ route('surat.index') }}" class="batal">✕ Batal</a>
     </div>
 </form>
 @endsection
