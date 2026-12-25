@@ -65,9 +65,9 @@
                 @unless (auth()->user()->wajib_ganti_password)
                     @php
                         $menu = ['dashboard' => 'Dashboard'] + match (auth()->user()->role) {
-                            'admin' => ['penduduk.index' => 'Data Warga', 'akun.index' => 'Akun', 'jenis.index' => 'Jenis Surat'],
+                            'admin' => ['antrean' => 'Kelola Surat', 'penduduk.index' => 'Data Warga', 'akun.index' => 'Akun', 'jenis.index' => 'Jenis Surat'],
                             'warga' => ['surat.index' => 'Surat Saya'],
-                            default => ['antrean' => 'Kelola Surat'],
+                            default => [],
                         };
                     @endphp
                     @foreach ($menu as $rute => $nama)

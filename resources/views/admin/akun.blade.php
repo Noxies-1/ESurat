@@ -11,17 +11,11 @@
 </div>
 @endif
 <div class="kartu">
-<h3>Buat akun warga atau RT/RW</h3>
+<h3>Buat akun warga</h3>
 <form method="post" action="{{ route('akun.store') }}">
     @csrf
     <div class="dua">
-    <label>Role
-        <select name="role">
-            @foreach (['warga', 'rt_rw'] as $r)
-                <option @selected(old('role') === $r)>{{ $r }}</option>
-            @endforeach
-        </select>
-    </label>
+    <input type="hidden" name="role" value="warga">
     <label>Nama warga
         <select name="nik" required>
             <option value="">-- Pilih warga --</option>
@@ -30,7 +24,6 @@
             @endforeach
         </select>
     </label>
-    <label id="kolom-username">Username RT/RW <input name="username" value="{{ old('username') }}" placeholder="contoh: rt001"></label>
     </div>
     <button>Buat akun</button>
 </form>
@@ -54,16 +47,6 @@
 @if ($data->nextPageUrl()) <a href="{{ $data->nextPageUrl() }}">Berikutnya</a> @endif
 <script>
 (() => {
-    const role = document.querySelector('[name=role]'), kolom = document.getElementById('kolom-username');
-    const atur = () => {
-        const rt = role.value === 'rt_rw';
-        kolom.style.display = rt ? '' : 'none';
-        kolom.querySelector('input').disabled = !rt;
-        kolom.querySelector('input').required = rt;
-    };
-    role.addEventListener('change', atur);
-    atur();
-
     document.getElementById('salin')?.addEventListener('click', (e) => {
         document.getElementById('sandi-baru').select();
         e.target.textContent = document.execCommand('copy') ? 'Tersalin ✓' : 'Tekan Ctrl+C';

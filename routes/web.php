@@ -29,10 +29,6 @@ Route::middleware('auth')->group(function () {
             Route::get('/surat/ajukan/{jenis}', [PengajuanController::class, 'create'])->name('surat.create');
             Route::post('/surat/ajukan/{jenis}', [PengajuanController::class, 'store'])->name('surat.store');
         });
-        Route::middleware('role:rt_rw,operator,sekdes,kades')->group(function () {
-            Route::get('/antrean', [PengajuanController::class, 'antrean'])->name('antrean');
-            Route::post('/antrean/{id}', [PengajuanController::class, 'proses'])->name('antrean.proses');
-        });
         Route::get('/surat/{pengajuan}/pdf', [SuratController::class, 'pdf'])->name('surat.pdf');
         Route::get('/lampiran/{lampiran}', [PengajuanController::class, 'lampiran'])->name('lampiran');
 
@@ -40,6 +36,11 @@ Route::middleware('auth')->group(function () {
             Route::resource('penduduk', PendudukController::class)
                 ->only(['index', 'create', 'store', 'edit', 'update'])
                 ->parameters(['penduduk' => 'penduduk']);
+            Route::get('/surat', [PengajuanController::class, 'semua'])->name('antrean');
+            Route::post('/surat/{id}/proses', [PengajuanController::class, 'proses'])->name('antrean.proses');
+            Route::post('/jenis-surat', [JenisSuratController::class, 'store'])->name('jenis.store');
+            Route::get('/jenis-surat/tambah', [JenisSuratController::class, 'create'])->name('jenis.create');
+            Route::get('/jenis-surat/{jenis}/edit', [JenisSuratController::class, 'edit'])->name('jenis.edit');
             Route::get('/jenis-surat', [JenisSuratController::class, 'index'])->name('jenis.index');
             Route::post('/jenis-surat/{jenis}', [JenisSuratController::class, 'update'])->name('jenis.update');
             Route::get('/akun', [UserController::class, 'index'])->name('akun.index');

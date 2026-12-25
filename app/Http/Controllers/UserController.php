@@ -21,7 +21,7 @@ class UserController extends Controller
     public function store(Request $request)
     {
         $data = $request->validate([
-            'role' => 'required|in:warga,rt_rw',
+            'role' => 'required|in:warga',
             'nik' => 'required|exists:penduduk,nik',
             'username' => 'nullable|required_unless:role,warga|string|max:50|unique:users',
         ]);

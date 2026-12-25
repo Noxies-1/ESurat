@@ -15,20 +15,20 @@ class DatabaseSeeder extends Seeder
             'SKD' => 'Surat Keterangan Domisili',
             'SKU' => 'Surat Keterangan Usaha',
             'SKTM' => 'Surat Keterangan Tidak Mampu',
-            'SP' => 'Surat Pengantar',
         ];
 
         foreach ($surat as $kode => $nama) {
             // firstOrCreate: pengaturan yang sudah diubah Admin tidak ditimpa
-            JenisSurat::firstOrCreate(['kode' => $kode], ['nama' => $nama, 'butuh_rt_rw' => $kode === 'SP']);
+            JenisSurat::firstOrCreate(['kode' => $kode], ['nama' => $nama]);
         }
+
+        // Surat Pengantar dan akun selain admin/warga tidak dipakai lagi (dinonaktifkan agar riwayat aman)
+        JenisSurat::where('kode', 'SP')->update(['aktif' => false]);
+        User::whereIn('role', ['rt_rw', 'operator', 'sekdes', 'kades'])->update(['aktif' => false]);
 
         // [username, nama, role]
         $perangkat = [
             ['admin', 'Admin Desa Sukamulya', 'admin'],
-            ['operator', 'Operator Desa Sukamulya', 'operator'],
-            ['sekdes', 'Sekretaris Desa Sukamulya', 'sekdes'],
-            ['kades', 'Kepala Desa Sukamulya', 'kades'],
         ];
 
         foreach ($perangkat as [$username, $nama, $role]) {

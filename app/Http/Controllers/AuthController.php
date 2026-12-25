@@ -19,9 +19,9 @@ class AuthController extends Controller
             return back()->withErrors(['username' => 'Username atau password salah, atau akun nonaktif.'])->onlyInput('username');
         }
 
-        $request->session()->regenerate();
+        $request->session()->forget('url.intended');
 
-        return redirect()->intended(route('dashboard'));
+        return redirect()->route('dashboard');
     }
 
     public function gantiPassword(Request $request)

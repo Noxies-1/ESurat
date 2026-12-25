@@ -1,15 +1,21 @@
 @extends('layout')
-@section('lebar', '52rem')
+@section('lebar', '64rem')
 @section('polos')
-@foreach ($data as $j)
-    <div class="kartu">
-    <form method="post" action="{{ route('jenis.update', $j) }}">
-        @csrf
-        <h3><span class="badge ok">{{ $j->kode }}</span> {{ $j->nama }}</h3>
-        <label>Syarat, pisahkan dengan koma <input name="syarat" value="{{ implode(', ', $j->syarat ?? []) }}" placeholder="KTP, Kartu Keluarga"></label>
-        <label><input type="checkbox" name="butuh_rt_rw" value="1" style="width:auto" @checked($j->butuh_rt_rw)> Perlu persetujuan RT/RW</label>
-        <button>Simpan</button>
-    </form>
-    </div>
-@endforeach
+<div class="alat" style="justify-content:flex-end">
+    <a class="tombol" href="{{ route('jenis.create') }}">+ Tambah Jenis Surat</a>
+</div>
+<div class="panel tabel">
+    <table>
+        <thead><tr><th>Kode</th><th>Nama surat</th><th>Syarat</th><th>Status</th><th>Aksi</th></tr></thead>
+        @foreach ($data as $j)
+            <tr>
+                <td><strong>{{ $j->kode }}</strong></td>
+                <td>{{ $j->nama }}</td>
+                <td>{{ implode(', ', $j->syarat ?? []) ?: '-' }}</td>
+                <td><span @class(['badge', 'ok' => $j->aktif, 'no' => ! $j->aktif])>{{ $j->aktif ? 'Aktif' : 'Nonaktif' }}</span></td>
+                <td><a class="tombol kecil" href="{{ route('jenis.edit', $j) }}">Edit</a></td>
+            </tr>
+        @endforeach
+    </table>
+</div>
 @endsection

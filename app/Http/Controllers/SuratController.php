@@ -12,9 +12,7 @@ class SuratController extends Controller
     public function pdf(PengajuanSurat $pengajuan)
     {
         $user = auth()->user();
-        $boleh = $user->role === 'warga'
-            ? $pengajuan->penduduk_id === $user->penduduk_id
-            : in_array($user->role, ['operator', 'sekdes', 'kades']);
+        $boleh = $user->role === 'admin' || ($user->role === 'warga' && $pengajuan->penduduk_id === $user->penduduk_id);
         abort_unless($boleh, 403);
         abort_unless($pengajuan->status === 'selesai' && $pengajuan->nomor_surat, 404);
 

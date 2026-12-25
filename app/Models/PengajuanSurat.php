@@ -15,16 +15,18 @@ class PengajuanSurat extends Model
     // Format sementara: 001/SKD/DS-SKM/XII/2026
     public function terbitkan(): void
     {
-        $urut = static::whereYear('tanggal_surat', now()->year)->lockForUpdate()->count() + 1;
+        [$klasifikasi, $bidang, $terakhir] = config("desa.nomor.{$this->jenis->kode}", [$this->jenis->klasifikasi ?: '470', $this->jenis->bidang ?: 'Pem', 0]);
+        $urut = ($entahun = now()->year) === 2026 ? $terakhir : 0;
+        $urut += static::where('jenis_surat_id', $this->jenis_surat_id)->whereYear('tanggal_surat', $entahun)->lockForUpdate()->count() + 1;
         $romawi = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'][now()->month - 1];
         $w = $this->penduduk;
 
         $this->update([
-            'nomor_surat' => sprintf('%03d/%s/DS-SKM/%s/%d', $urut, $this->jenis->kode, $romawi, now()->year),
+            'nomor_surat' => sprintf('%s/%03d/%s.%s/%d', $klasifikasi, $urut, $bidang, $romawi, $entahun),
             'tanggal_surat' => today(),
             'token_verifikasi' => (string) \Illuminate\Support\Str::uuid(),
             // salinan data saat terbit, agar isi surat tidak berubah jika data penduduk diedit
-            'data_tambahan' => $w->only(['nama', 'nik', 'tempat_lahir', 'jenis_kelamin', 'pekerjaan', 'alamat', 'rt', 'rw'])
+            'data_tambahan' => ['isi' => $this->jenis->isi] + $w->only(['nama', 'nik', 'tempat_lahir', 'jenis_kelamin', 'status_perkawinan', 'agama', 'pekerjaan', 'alamat', 'rt', 'rw'])
                 + ['tanggal_lahir' => \Illuminate\Support\Carbon::parse($w->tanggal_lahir)->format('d-m-Y')],
         ]);
     }
